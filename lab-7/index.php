@@ -68,7 +68,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 }
 
-// --- Параметры списка: сортировка и поиск ----------------------------------
+// Параметры списка: сортировка и поиск
 $sortableKeys = array_keys($config['sortable']);
 $requestedSort = (string) ($_GET['sort'] ?? 'created_at');
 $sort = in_array($requestedSort, $sortableKeys, true) ? $requestedSort : 'created_at';
