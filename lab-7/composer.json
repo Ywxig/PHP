@@ -1,0 +1,26 @@
+{
+    "name": "zimnov/mood-diary",
+    "description": "Дневник настроения — лабораторная работа №7 (PDO, слои, Twig)",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "twig/twig": "^3.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        },
+        "classmap": [
+            "src/handler.php"
+        ],
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "scripts": {
+        "migrate": "php bin/migrate.php",
+        "serve": "php -S localhost:8000"
+    }
+}

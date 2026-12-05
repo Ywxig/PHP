@@ -1,0 +1,18 @@
+{% extends 'twig/layout.twig' %}
+
+{% block title %}Редактирование записи — Дневник настроения{% endblock %}
+{% block heading %}Редактирование записи #{{ record.id }}{% endblock %}
+
+{% block content %}
+    <p><a href="index.php?template={{ template }}">← К списку записей</a></p>
+
+    {% include 'twig/form.twig' with {
+        old: old,
+        errors: errors,
+        moods: moods,
+        tags: tags,
+        csrfToken: csrfToken,
+        formAction: 'edit.php?id=' ~ record.id ~ '&template=' ~ template,
+        submitLabel: 'Сохранить изменения'
+    } only %}
+{% endblock %}

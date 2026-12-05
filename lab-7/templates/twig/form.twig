@@ -1,0 +1,60 @@
+{# Форма создания/редактирования записи. Ожидает готовые переменные из контроллера. #}
+{% set values = old|default({}) %}
+{% set selectedTags = values.tags|default([]) %}
+<form method="post" action="{{ formAction }}" class="entry-form">
+    <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+
+    <div>
+        <label for="title">Заголовок</label>
+        <input type="text" id="title" name="title" required minlength="3" maxlength="80"
+               value="{{ values.title|default('') }}">
+        {% if errors.title is defined %}<div class="error">{{ errors.title }}</div>{% endif %}
+    </div>
+
+    <div>
+        <label for="author">Автор</label>
+        <input type="text" id="author" name="author" required minlength="2" maxlength="50"
+               value="{{ values.author|default('') }}">
+        {% if errors.author is defined %}<div class="error">{{ errors.author }}</div>{% endif %}
+    </div>
+
+    <div>
+        <label for="entry_date">Дата</label>
+        <input type="date" id="entry_date" name="entry_date" required max="{{ 'now'|date('Y-m-d') }}"
+               value="{{ values.entry_date|default('now'|date('Y-m-d')) }}">
+        {% if errors.entry_date is defined %}<div class="error">{{ errors.entry_date }}</div>{% endif %}
+    </div>
+
+    <div>
+        <label for="mood">Настроение</label>
+        <select id="mood" name="mood" required>
+            <option value="">— выберите —</option>
+            {% for mood in moods %}
+                <option value="{{ mood.code }}" {{ values.mood|default('') == mood.code ? 'selected' : '' }}>
+                    {{ mood.icon }} {{ mood.label }}
+                </option>
+            {% endfor %}
+        </select>
+        {% if errors.mood is defined %}<div class="error">{{ errors.mood }}</div>{% endif %}
+    </div>
+
+    <div class="inline">
+        <label>Теги</label>
+        {% for tag in tags %}
+            <label>
+                <input type="checkbox" name="tags[]" value="{{ tag.code }}"
+                       {{ tag.code in selectedTags ? 'checked' : '' }}>
+                {{ tag.label }}
+            </label>
+        {% endfor %}
+        {% if errors.tags is defined %}<div class="error">{{ errors.tags }}</div>{% endif %}
+    </div>
+
+    <div>
+        <label for="note">Заметка</label>
+        <textarea id="note" name="note" rows="5" required minlength="10" maxlength="1000">{{ values.note|default('') }}</textarea>
+        {% if errors.note is defined %}<div class="error">{{ errors.note }}</div>{% endif %}
+    </div>
+
+    <div><button type="submit">{{ submitLabel }}</button></div>
+</form>

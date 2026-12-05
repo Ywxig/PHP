@@ -1,0 +1,80 @@
+{% extends 'twig/layout.twig' %}
+
+{% block title %}Записи — Дневник настроения{% endblock %}
+{% block heading %}Дневник настроения{% endblock %}
+
+{% block content %}
+    {% include 'twig/form.twig' with {
+        old: old,
+        errors: errors,
+        moods: moods,
+        tags: tags,
+        csrfToken: csrfToken,
+        formAction: 'index.php?template=' ~ template,
+        submitLabel: 'Добавить запись'
+    } only %}
+
+    <section class="records">
+        <div class="list-header">
+            <h2>Записи ({{ records|length }})</h2>
+            <form method="get" action="index.php" class="search">
+                <input type="hidden" name="template" value="{{ template }}">
+                <input type="search" name="q" value="{{ q }}" placeholder="Поиск по записям…">
+                <button type="submit">Найти</button>
+                {% if q != '' %}
+                    <a href="index.php?template={{ template }}">Сбросить</a>
+                {% endif %}
+            </form>
+        </div>
+
+        {% if records is empty %}
+            <p>{{ q != '' ? 'Ничего не найдено.' : 'Пока нет записей.' }}</p>
+        {% else %}
+            <table>
+                <thead>
+                <tr>
+                    {% for key, label in columns %}
+                        <th>
+                            {% if key in sortableKeys %}
+                                {% set nextDir = (sort == key and dir == 'asc') ? 'desc' : 'asc' %}
+                                {% set arrow = sort == key ? (dir == 'asc' ? ' ▲' : ' ▼') : '' %}
+                                <a href="index.php?template={{ template }}&amp;sort={{ key }}&amp;dir={{ nextDir }}{{ q != '' ? '&amp;q=' ~ q|url_encode : '' }}">{{ label }}{{ arrow }}</a>
+                            {% else %}
+                                {{ label }}
+                            {% endif %}
+                        </th>
+                    {% endfor %}
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td>{{ record.title }}</td>
+                        <td>{{ record.author }}</td>
+                        <td>{{ record.entry_date }}</td>
+                        <td>{{ record.mood_code|mood_icon }} {{ record.mood_label }}</td>
+                        <td>
+                            {% for tag in record.tags %}
+                                <span class="tag">{{ tag.label }}</span>
+                            {% endfor %}
+                        </td>
+                        <td>{{ record.note|nl2br }}</td>
+                        <td>{{ record.created_at }}</td>
+                        <td class="actions">
+                            <a class="button" href="edit.php?id={{ record.id }}&amp;template={{ template }}">Редактировать</a>
+                            <form method="post" action="index.php?template={{ template }}"
+                                  onsubmit="return confirm('Удалить эту запись?');">
+                                <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="id" value="{{ record.id }}">
+                                <button type="submit" class="danger">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </section>
+{% endblock %}

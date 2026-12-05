@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Дневник настроения{% endblock %}</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>{% block heading %}Дневник настроения{% endblock %}</h1>
+    <nav class="switcher">
+        <span>Представление:</span>
+        <a href="index.php?template=native" class="{{ template == 'native' ? 'active' : '' }}">Нативные PHP-шаблоны</a>
+        <a href="index.php?template=twig" class="{{ template == 'twig' ? 'active' : '' }}">Twig</a>
+    </nav>
+</header>
+
+{% for message in flash|default([]) %}
+    <div class="flash {{ message.type }}">{{ message.message }}</div>
+{% endfor %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>Лабораторная работа №7 · PDO, слоистая архитектура, Twig</p>
+</footer>
+</body>
+</html>

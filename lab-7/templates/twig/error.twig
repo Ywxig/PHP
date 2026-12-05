@@ -1,0 +1,9 @@
+{% extends 'twig/layout.twig' %}
+
+{% block title %}Ошибка — Дневник настроения{% endblock %}
+{% block heading %}Ошибка{% endblock %}
+
+{% block content %}
+    <p class="error">{{ message }}</p>
+    <p><a href="index.php?template={{ template }}">← Вернуться к списку</a></p>
+{% endblock %}
