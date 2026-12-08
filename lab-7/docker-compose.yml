@@ -7,14 +7,17 @@ services:
       dockerfile: Dockerfile
     image: mood-diary:latest
     container_name: mood-diary
+    # Запуск от UID/GID текущего пользователя, чтобы файл базы на хосте
+    # был доступен для чтения и записи (в том числе из DBeaver).
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
     ports:
       - "8000:8000"
     environment:
       APP_TEMPLATE: native
     volumes:
-      # Именованный том: база SQLite переживает перезапуск контейнера.
-      # Сбросить базу: docker compose down -v
-      - db-data:/var/www/html/data
+      # База лежит прямо на хосте: ./data/mood.sqlite.
+      # Этот же файл открывается в DBeaver.
+      - ./data:/var/www/html/data
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 8000) ? 0 : 1);"]
@@ -22,6 +25,3 @@ services:
       timeout: 3s
       retries: 5
       start_period: 10s
-
-volumes:
-  db-data:

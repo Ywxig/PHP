@@ -176,9 +176,16 @@ docker compose up -d --build
 
 ```bash
 docker compose logs -f app     # логи приложения и миграций
-docker compose down            # остановить (база сохраняется в томе)
-docker compose down -v         # остановить и удалить базу
+docker compose down            # остановить (база остаётся в ./data)
 ```
+
+База лежит в файле `lab-7/data/mood.sqlite` и примонтирована в контейнер,
+поэтому её можно открыть в DBeaver:
+
+1. Создать подключение **SQLite**.
+2. Указать путь к файлу:
+   `/home/dima/Documents/Spark/Spark/Solutions/PHP_labs/_src_/lab-7/data/mood.sqlite`.
+3. Открыть схемы `main` → таблицы `entries`, `moods`, `tags`, `entry_tags`.
 
 ## База данных
 
