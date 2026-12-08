@@ -1,0 +1,9 @@
+.git
+.gitignore
+vendor/
+data/*.sqlite
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.sqlite-shm
+README.pdf
+*.zip

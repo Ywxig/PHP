@@ -1,17 +1,20 @@
 body {
     font-family: system-ui, sans-serif;
-    max-width: 1100px;
+    max-width: 1000px;
     margin: 2rem auto;
     padding: 0 1rem;
     color: #222;
+    line-height: 1.5;
 }
 
 h1, h2 {
-    margin-bottom: .5rem;
+    margin: 0 0 .5rem;
 }
 
 header {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ddd;
 }
 
 .switcher {
@@ -25,7 +28,6 @@ header {
 .switcher a {
     padding: .25rem .6rem;
     border: 1px solid #2d6cdf;
-    border-radius: 999px;
     color: #2d6cdf;
     text-decoration: none;
 }
@@ -38,37 +40,37 @@ header {
 form {
     display: grid;
     gap: 1rem;
-    background: #f6f7f9;
     padding: 1.2rem;
-    border-radius: 10px;
+    background: #f6f7f9;
+    border: 1px solid #e1e3e7;
 }
 
 form.search {
     display: flex;
-    gap: .5rem;
     align-items: center;
-    background: none;
+    gap: .5rem;
     padding: 0;
-}
-
-form.search input[type=search] {
-    padding: .45rem .6rem;
-    border: 1px solid #bbb;
-    border-radius: 6px;
+    background: none;
+    border: 0;
 }
 
 label {
-    font-weight: 600;
     display: block;
     margin-bottom: .25rem;
+    font-weight: 600;
 }
 
-input[type=text], input[type=date], input[type=search], select, textarea {
+input[type=text],
+input[type=date],
+input[type=search],
+select,
+textarea {
     width: 100%;
-    padding: .5rem;
+    padding: .45rem .5rem;
     border: 1px solid #bbb;
-    border-radius: 6px;
     box-sizing: border-box;
+    font: inherit;
+    background: #fff;
 }
 
 form.search input[type=search] {
@@ -78,8 +80,8 @@ form.search input[type=search] {
 
 .inline label {
     display: inline-block;
-    font-weight: 400;
     margin-right: 1rem;
+    font-weight: 400;
 }
 
 .error {
@@ -89,42 +91,38 @@ form.search input[type=search] {
 
 .flash {
     padding: .7rem 1rem;
-    border-radius: 6px;
     margin-bottom: 1rem;
+    border-left: 4px solid;
 }
 
 .flash.ok {
     background: #e6f6ea;
     color: #1e7b34;
+    border-color: #1e7b34;
 }
 
 .flash.error {
     background: #fdecea;
     color: #a12618;
+    border-color: #a12618;
 }
 
-button {
-    padding: .55rem 1rem;
-    border: 0;
-    border-radius: 6px;
+button,
+a.button {
+    display: inline-block;
+    padding: .5rem 1rem;
+    border: 1px solid #2d6cdf;
     background: #2d6cdf;
     color: #fff;
-    font-size: .95rem;
+    font: inherit;
+    font-size: .9rem;
+    text-decoration: none;
     cursor: pointer;
 }
 
 button.danger {
+    border-color: #c0392b;
     background: #c0392b;
-}
-
-a.button {
-    display: inline-block;
-    padding: .5rem .8rem;
-    border-radius: 6px;
-    background: #2d6cdf;
-    color: #fff;
-    text-decoration: none;
-    font-size: .9rem;
 }
 
 .records {
@@ -141,13 +139,13 @@ a.button {
 
 table {
     width: 100%;
-    border-collapse: collapse;
     margin-top: .5rem;
+    border-collapse: collapse;
 }
 
 th, td {
-    border: 1px solid #ddd;
     padding: .5rem;
+    border: 1px solid #ddd;
     text-align: left;
     vertical-align: top;
 }
@@ -168,31 +166,32 @@ tr:nth-child(even) td {
 
 td.actions {
     display: flex;
-    gap: .4rem;
     align-items: flex-start;
+    gap: .4rem;
     flex-wrap: wrap;
 }
 
 td.actions form {
     display: inline;
-    background: none;
     padding: 0;
+    background: none;
+    border: 0;
 }
 
 .tag {
     display: inline-block;
-    background: #e8eefc;
-    color: #23478f;
-    border-radius: 999px;
-    padding: 0 .5rem;
     margin: 0 .25rem .25rem 0;
+    padding: .05rem .45rem;
+    background: #e8eefc;
+    border: 1px solid #c9d6f2;
+    color: #23478f;
     font-size: .85rem;
 }
 
 footer {
     margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
     color: #777;
     font-size: .9rem;
-    border-top: 1px solid #eee;
-    padding-top: 1rem;
 }

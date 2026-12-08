@@ -161,6 +161,25 @@ DB_USER=root DB_PASSWORD=secret php -S localhost:8000
 > поэтому DSN можно заменить на MySQL/PostgreSQL. Миграции и `schema.sql`
 > написаны для SQLite.
 
+## Запуск через Docker
+
+В проекте есть `Dockerfile` и `docker-compose.yml`. База SQLite создаётся и
+мигрирует автоматически при старте контейнера — отдельный сервер БД не нужен.
+
+```bash
+docker compose up -d --build
+```
+
+Открыть: <http://localhost:8000>.
+
+Полезные команды:
+
+```bash
+docker compose logs -f app     # логи приложения и миграций
+docker compose down            # остановить (база сохраняется в томе)
+docker compose down -v         # остановить и удалить базу
+```
+
 ## База данных
 
 ### Схема

@@ -1,0 +1,27 @@
+name: mood-diary
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mood-diary:latest
+    container_name: mood-diary
+    ports:
+      - "8000:8000"
+    environment:
+      APP_TEMPLATE: native
+    volumes:
+      # Именованный том: база SQLite переживает перезапуск контейнера.
+      # Сбросить базу: docker compose down -v
+      - db-data:/var/www/html/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 8000) ? 0 : 1);"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  db-data:
